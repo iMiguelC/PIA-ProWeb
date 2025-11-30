@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reseñas de Profesores - La Bóveda U</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg main-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html"><img src="../imágenes/LOGO.png" alt="Logo La Bóveda U"
+                    height="80"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span
+                    class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="reseñas.html">Reseñas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="rankings.html">Rankings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="facultades.html">Facultades</a></li>
+                    <li class="nav-item"><a class="nav-link" href="foro.html">Foro</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2 navbar-controls">
+                    <form class="d-flex search-form" role="search"><input class="form-control me-2" type="search"
+                            placeholder="Buscar..."></form>
+                    <button type="button" class="btn btn-primary btn-sm login-btn" data-bs-toggle="modal"
+                        data-bs-target="#loginRegisterModal">Login</button>
+                    <button id="theme-toggle" class="btn btn-outline-secondary btn-sm"><i
+                            class="fas fa-moon"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <main class="container my-5">
+        <div class="row align-items-center mb-4">
+            <div class="col text-center">
+                <h1 class="section-title">Reseñas de Profesores</h1>
+            </div>
+            <div class="col-auto">
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-outline-primary view-toggle-btn active" id="view-toggle-cards"
+                        title="Vista de Tarjetas"><i class="fas fa-th-large"></i></button>
+                    <button type="button" class="btn btn-outline-primary view-toggle-btn" id="view-toggle-list"
+                        title="Vista de Lista"><i class="fas fa-list"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center my-4">
+            <div class="col-md-8">
+                <input class="form-control form-control-lg" type="search"
+                    placeholder="Filtra por nombre, facultad o materia..." id="filtro-profesores">
+            </div>
+        </div>
+
+        <div id="card-view-container" class="row"></div>
+        <div id="list-view-container" class="list-group d-none"></div>
+    </main>
+
+    <button id="add-review-btn" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addReviewModal"
+        title="Agregar Nueva Reseña"><i class="fas fa-plus fa-lg"></i></button>
+
+    <div class="modal fade" id="addReviewModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Agregar Nueva Reseña</h5><button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="review-form">
+                        <div class="mb-3 position-relative">
+                            <label for="profesor-nombre" class="form-label">Nombre del Profesor</label>
+                            <input type="text" class="form-control" id="profesor-nombre" required autocomplete="off">
+                            <div id="sugerencias-profesor" class="list-group position-absolute w-100"
+                                style="z-index: 10;"></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="profesor-facultad" class="form-label">Facultad</label>
+                                <select class="form-select" id="profesor-facultad" required>
+                                    <option selected disabled value="">Selecciona una facultad...</option>
+                                    <option value="FA">Facultad Agronomía</option>
+                                    <option value="FARQ">Facultad de Arquitectura</option>
+                                    <option value="FAE">Facultad de Artes Escénicas</option>
+                                    <option value="FAV">Facultad de Artes Visuales</option>
+                                    <option value="FCB">Facultad de Ciencias Biológicas</option>
+                                    <option value="FCC">Facultad de Ciencias de la Comunicación</option>
+                                    <option value="FCT">Facultad de Ciencias de la Tierra</option>
+                                    <option value="FCFM">Facultad de Ciencias Físico Matemáticas</option>
+                                    <option value="FCF">Facultad de Ciencias Forestales</option>
+                                    <option value="FACPYRI">Facultad de Ciencias Políticas y Relaciones Internacionales
+                                    </option>
+                                    <option value="FCQ">Facultad de Ciencias Químicas</option>
+                                    <option value="FACPYA">Facultad de Contaduría Pública y Administración</option>
+                                    <option value="FACDYC">Facultad de Derecho y Criminología</option>
+                                    <option value="FAECO">Facultad de Economía</option>
+                                    <option value="FAEN">Facultad de Enfermería</option>
+                                    <option value="FFYL">Facultad de Filosofía y Letras</option>
+                                    <option value="FIC">Facultad de Ingeniería Civil</option>
+                                    <option value="FIME">Facultad de Ingeniería Mecánica y Eléctrica</option>
+                                    <option value="FACMED">Facultad de Medicina</option>
+                                    <option value="FMVZ">Facultad de Medicina Veterinaria y Zootecnia</option>
+                                    <option value="FAMUS">Facultad de Música</option>
+                                    <option value="FO">Facultad de Odontología</option>
+                                    <option value="FOD">Facultad de Organización Deportiva</option>
+                                    <option value="FAPSI">Facultad de Psicología</option>
+                                    <option value="FASPYN">Facultad de Salud Pública y Nutrición</option>
+                                    <option value="FTSYDH">Facultad de Trabajo Social y Desarrollo Humano</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3 position-relative" id="materia-container">
+                                <label for="profesor-materia-text" class="form-label">Materia</label>
+                                <input type="text" class="form-control" id="profesor-materia-text"
+                                    placeholder="Escribe el nombre de la materia" required autocomplete="off">
+                                <div id="sugerencias-materia" class="list-group position-absolute w-100"
+                                    style="z-index: 10;"></div>
+                            </div>
+                        </div>
+                        <hr>
+                        <h6>Calificaciones</h6>
+                        <div class="d-flex justify-content-between align-items-center mb-2"><label
+                                class="form-label">Claridad al Explicar</label>
+                            <div class="star-rating"><input type="radio" id="claridad-5" name="claridad"
+                                    value="5" /><label for="claridad-5"></label><input type="radio" id="claridad-4"
+                                    name="claridad" value="4" /><label for="claridad-4"></label><input type="radio"
+                                    id="claridad-3" name="claridad" value="3" /><label for="claridad-3"></label><input
+                                    type="radio" id="claridad-2" name="claridad" value="2" /><label
+                                    for="claridad-2"></label><input type="radio" id="claridad-1" name="claridad"
+                                    value="1" /><label for="claridad-1"></label></div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2"><label
+                                class="form-label">Dificultad de Exámenes</label>
+                            <div class="star-rating"><input type="radio" id="dificultad-5" name="dificultad"
+                                    value="5" /><label for="dificultad-5"></label><input type="radio" id="dificultad-4"
+                                    name="dificultad" value="4" /><label for="dificultad-4"></label><input type="radio"
+                                    id="dificultad-3" name="dificultad" value="3" /><label
+                                    for="dificultad-3"></label><input type="radio" id="dificultad-2" name="dificultad"
+                                    value="2" /><label for="dificultad-2"></label><input type="radio" id="dificultad-1"
+                                    name="dificultad" value="1" /><label for="dificultad-1"></label></div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2"><label
+                                class="form-label">Disponibilidad para ayudar</label>
+                            <div class="star-rating"><input type="radio" id="ayuda-5" name="ayuda" value="5" /><label
+                                    for="ayuda-5"></label><input type="radio" id="ayuda-4" name="ayuda"
+                                    value="4" /><label for="ayuda-4"></label><input type="radio" id="ayuda-3"
+                                    name="ayuda" value="3" /><label for="ayuda-3"></label><input type="radio"
+                                    id="ayuda-2" name="ayuda" value="2" /><label for="ayuda-2"></label><input
+                                    type="radio" id="ayuda-1" name="ayuda" value="1" /><label for="ayuda-1"></label>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2"><label
+                                class="form-label">Puntualidad y asistencia</label>
+                            <div class="star-rating"><input type="radio" id="puntual-5" name="puntual"
+                                    value="5" /><label for="puntual-5"></label><input type="radio" id="puntual-4"
+                                    name="puntual" value="4" /><label for="puntual-4"></label><input type="radio"
+                                    id="puntual-3" name="puntual" value="3" /><label for="puntual-3"></label><input
+                                    type="radio" id="puntual-2" name="puntual" value="2" /><label
+                                    for="puntual-2"></label><input type="radio" id="puntual-1" name="puntual"
+                                    value="1" /><label for="puntual-1"></label></div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2"><label
+                                class="form-label">Calificación Justa</label>
+                            <div class="star-rating"><input type="radio" id="justa-5" name="justa" value="5" /><label
+                                    for="justa-5"></label><input type="radio" id="justa-4" name="justa"
+                                    value="4" /><label for="justa-4"></label><input type="radio" id="justa-3"
+                                    name="justa" value="3" /><label for="justa-3"></label><input type="radio"
+                                    id="justa-2" name="justa" value="2" /><label for="justa-2"></label><input
+                                    type="radio" id="justa-1" name="justa" value="1" /><label for="justa-1"></label>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2"><label
+                                class="form-label">Calidad de Retroalimentación</label>
+                            <div class="star-rating"><input type="radio" id="retro-5" name="retro" value="5" /><label
+                                    for="retro-5"></label><input type="radio" id="retro-4" name="retro"
+                                    value="4" /><label for="retro-4"></label><input type="radio" id="retro-3"
+                                    name="retro" value="3" /><label for="retro-3"></label><input type="radio"
+                                    id="retro-2" name="retro" value="2" /><label for="retro-2"></label><input
+                                    type="radio" id="retro-1" name="retro" value="1" /><label for="retro-1"></label>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2"><label
+                                class="form-label">Carisma / Personalidad</label>
+                            <div class="star-rating"><input type="radio" id="carisma-5" name="carisma"
+                                    value="5" /><label for="carisma-5"></label><input type="radio" id="carisma-4"
+                                    name="carisma" value="4" /><label for="carisma-4"></label><input type="radio"
+                                    id="carisma-3" name="carisma" value="3" /><label for="carisma-3"></label><input
+                                    type="radio" id="carisma-2" name="carisma" value="2" /><label
+                                    for="carisma-2"></label><input type="radio" id="carisma-1" name="carisma"
+                                    value="1" /><label for="carisma-1"></label></div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2"><label
+                                class="form-label">Respeto hacia Estudiantes</label>
+                            <div class="star-rating"><input type="radio" id="respeto-5" name="respeto"
+                                    value="5" /><label for="respeto-5"></label><input type="radio" id="respeto-4"
+                                    name="respeto" value="4" /><label for="respeto-4"></label><input type="radio"
+                                    id="respeto-3" name="respeto" value="3" /><label for="respeto-3"></label><input
+                                    type="radio" id="respeto-2" name="respeto" value="2" /><label
+                                    for="respeto-2"></label><input type="radio" id="respeto-1" name="respeto"
+                                    value="1" /><label for="respeto-1"></label></div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2"><label
+                                class="form-label">Fomenta la Participación</label>
+                            <div class="star-rating"><input type="radio" id="participacion-5" name="participacion"
+                                    value="5" /><label for="participacion-5"></label><input type="radio"
+                                    id="participacion-4" name="participacion" value="4" /><label
+                                    for="participacion-4"></label><input type="radio" id="participacion-3"
+                                    name="participacion" value="3" /><label for="participacion-3"></label><input
+                                    type="radio" id="participacion-2" name="participacion" value="2" /><label
+                                    for="participacion-2"></label><input type="radio" id="participacion-1"
+                                    name="participacion" value="1" /><label for="participacion-1"></label></div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2"><label
+                                class="form-label">Sexy 🔥</label>
+                            <div class="star-rating"><input type="radio" id="sexy-5" name="sexy" value="5" /><label
+                                    for="sexy-5"></label><input type="radio" id="sexy-4" name="sexy" value="4" /><label
+                                    for="sexy-4"></label><input type="radio" id="sexy-3" name="sexy" value="3" /><label
+                                    for="sexy-3"></label><input type="radio" id="sexy-2" name="sexy" value="2" /><label
+                                    for="sexy-2"></label><input type="radio" id="sexy-1" name="sexy" value="1" /><label
+                                    for="sexy-1"></label></div>
+                        </div>
+                        <div class="mb-3 mt-4"><label for="comentario" class="form-label">Comentario
+                                (Opcional)</label><textarea class="form-control" id="comentario" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary"
+                        data-bs-dismiss="modal">Cerrar</button><button type="submit" form="review-form"
+                        class="btn btn-primary">Guardar Reseña</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="reviewDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-profesor-nombre"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="modal-review-body">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="loginRegisterModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-title">Iniciar Sesión</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+
+                    <div id="login-view">
+                        <form id="login-form">
+                            <div class="mb-3">
+                                <label for="login-usuario" class="form-label">Nombre de Usuario</label>
+                                <input type="text" class="form-control" id="login-usuario" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="login-contraseña" class="form-label">Contraseña</label>
+                                <input type="password" class="form-control" id="login-contraseña" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                        </form>
+                        <div class="text-center mt-3">
+                            <a href="#" id="show-register-view">¿No tienes cuenta? Crea una aquí</a>
+                        </div>
+                    </div>
+
+                    <div id="register-view" class="d-none">
+                        <form id="register-form">
+                            <div class="mb-3">
+                                <label for="register-usuario" class="form-label">Nombre de Usuario</label>
+                                <input type="text" class="form-control" id="register-usuario" required>
+                                <div class="form-text">Puede contener letras, números y símbolos.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="register-contraseña" class="form-label">Contraseña</label>
+                                <input type="password" class="form-control" id="register-contraseña" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Crear Cuenta</button>
+                        </form>
+                        <div class="text-center mt-3">
+                            <a href="#" id="show-login-view">¿Ya tienes cuenta? Inicia sesión</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <footer class="footer mt-auto py-3">
+        <div class="container text-center">
+            <span>La Bóveda U &copy; 2025 - Proyecto de Lab. de Programación Web</span>
+        </div>
+    </footer>
+    
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="../js/scrips.js"></script>
+</body>
+
+</html>

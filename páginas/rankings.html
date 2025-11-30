@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rankings de Profesores - La Bóveda U</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg main-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html"><img src="../imágenes/LOGO.png" alt="Logo La Bóveda U"
+                    height="80"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span
+                    class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="reseñas.html">Reseñas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="rankings.html">Rankings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="facultades.html">Facultades</a></li>
+                    <li class="nav-item"><a class="nav-link" href="foro.html">Foro</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2 navbar-controls">
+                    <form class="d-flex search-form" role="search"><input class="form-control me-2" type="search"
+                            placeholder="Buscar..."></form>
+                    <button type="button" class="btn btn-primary btn-sm login-btn" data-bs-toggle="modal"
+                        data-bs-target="#loginRegisterModal">Login</button>
+                    <button id="theme-toggle" class="btn btn-outline-secondary btn-sm"><i
+                            class="fas fa-moon"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <h1 class="section-title">Ranking de Profesores</h1>
+        <p class="lead text-center text-muted">Descubre a los profesores mejor calificados por la comunidad estudiantil.
+        </p>
+
+        <div class="row justify-content-center my-4 g-3">
+            <div class="col-md-4">
+                <label for="faculty-filter" class="form-label">Filtrar por Facultad:</label>
+                <select class="form-select" id="faculty-filter">
+                    <option value="todas" selected>Todas las facultades</option>
+                    <option value="FA">Facultad Agronomía</option>
+                    <option value="FARQ">Facultad de Arquitectura</option>
+                    <option value="FAE">Facultad de Artes Escénicas</option>
+                    <option value="FAV">Facultad de Artes Visuales</option>
+                    <option value="FCB">Facultad de Ciencias Biológicas</option>
+                    <option value="FCC">Facultad de Ciencias de la Comunicación</option>
+                    <option value="FCT">Facultad de Ciencias de la Tierra</option>
+                    <option value="FCFM">Facultad de Ciencias Físico Matemáticas</option>
+                    <option value="FCF">Facultad de Ciencias Forestales</option>
+                    <option value="FACPYRI">Facultad de Ciencias Políticas y Relaciones Internacionales</option>
+                    <option value="FCQ">Facultad de Ciencias Químicas</option>
+                    <option value="FACPYA">Facultad de Contaduría Pública y Administración</option>
+                    <option value="FACDYC">Facultad de Derecho y Criminología</option>
+                    <option value="FAECO">Facultad de Economía</option>
+                    <option value="FAEN">Facultad de Enfermería</option>
+                    <option value="FFYL">Facultad de Filosofía y Letras</option>
+                    <option value="FIC">Facultad de Ingeniería Civil</option>
+                    <option value="FIME">Facultad de Ingeniería Mecánica y Eléctrica</option>
+                    <option value="FACMED">Facultad de Medicina</option>
+                    <option value="FMVZ">Facultad de Medicina Veterinaria y Zootecnia</option>
+                    <option value="FAMUS">Facultad de Música</option>
+                    <option value="FO">Facultad de Odontología</option>
+                    <option value="FOD">Facultad de Organización Deportiva</option>
+                    <option value="FAPSI">Facultad de Psicología</option>
+                    <option value="FASPYN">Facultad de Salud Pública y Nutrición</option>
+                    <option value="FTSYDH">Facultad de Trabajo Social y Desarrollo Humano</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label for="ranking-filter" class="form-label">Filtrar por Categoría:</label>
+                <select class="form-select" id="ranking-filter">
+                    <option value="general" selected>Calificación General</option>
+                    <option value="claridad">Claridad al Explicar</option>
+                    <option value="dificultad">Dificultad de Exámenes</option>
+                    <option value="ayuda">Disponibilidad para Ayudar</option>
+                    <option value="puntual">Puntualidad y Asistencia</option>
+                    <option value="justa">Calificación Justa</option>
+                    <option value="retro">Calidad de Retroalimentación</option>
+                    <option value="carisma">Carisma / Personalidad</option>
+                    <option value="respeto">Respeto hacia Estudiantes</option>
+                    <option value="participacion">Fomenta la Participación</option>
+                    <option value="sexy">Sexy 🔥</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle text-center">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col" class="text-start">Profesor</th>
+                        <th scope="col">Facultad</th>
+                        <th scope="col">Materia</th>
+                        <th scope="col">Calificación Promedio</th>
+                    </tr>
+                </thead>
+
+                <tbody id="rankings-table-body">
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <div class="modal fade" id="loginRegisterModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-title">Iniciar Sesión</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+
+                    <div id="login-view">
+                        <form id="login-form">
+                            <div class="mb-3">
+                                <label for="login-usuario" class="form-label">Nombre de Usuario</label>
+                                <input type="text" class="form-control" id="login-usuario" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="login-contraseña" class="form-label">Contraseña</label>
+                                <input type="password" class="form-control" id="login-contraseña" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                        </form>
+                        <div class="text-center mt-3">
+                            <a href="#" id="show-register-view">¿No tienes cuenta? Crea una aquí</a>
+                        </div>
+                    </div>
+
+                    <div id="register-view" class="d-none">
+                        <form id="register-form">
+                            <div class="mb-3">
+                                <label for="register-usuario" class="form-label">Nombre de Usuario</label>
+                                <input type="text" class="form-control" id="register-usuario" required>
+                                <div class="form-text">Puede contener letras, números y símbolos.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="register-contraseña" class="form-label">Contraseña</label>
+                                <input type="password" class="form-control" id="register-contraseña" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Crear Cuenta</button>
+                        </form>
+                        <div class="text-center mt-3">
+                            <a href="#" id="show-login-view">¿Ya tienes cuenta? Inicia sesión</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer mt-auto py-3">
+        <div class="container text-center"><span>La Bóveda U &copy; 2025 - Proyecto de Lab. de Programación Web</span>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/scrips.js"></script>
+</body>
+
+</html>

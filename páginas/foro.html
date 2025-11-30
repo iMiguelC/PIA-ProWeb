@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foro - La Bóveda U</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg main-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html"><img src="../imágenes/LOGO.png" alt="Logo La Bóveda U"
+                    height="80"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span
+                    class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="reseñas.html">Reseñas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="rankings.html">Rankings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="facultades.html">Facultades</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="foro.html">Foro</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2 navbar-controls">
+                    <form class="d-flex search-form" role="search"><input class="form-control me-2" type="search"
+                            placeholder="Buscar..."></form>
+                    <div id="user-controls"></div>
+                    <button type="button" class="btn btn-primary btn-sm login-btn" data-bs-toggle="modal"
+                        data-bs-target="#loginRegisterModal">Login</button>
+                    <button id="theme-toggle" class="btn btn-outline-secondary btn-sm"><i
+                            class="fas fa-moon"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <h1 class="section-title">Foro Comunitario</h1>
+
+        <div class="row">
+
+            <div class="col-lg-3 d-none d-lg-block">
+                <div class="card" style="position: sticky; top: 20px;">
+                    <div class="card-header fw-bold">Canales</div>
+                    <div class="list-group list-group-flush" id="canales-globales">
+                        <a href="#" class="list-group-item list-group-item-action active" data-canal="general">
+                            <i class="fas fa-globe-americas me-2"></i># General
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action" data-canal="avisos">
+                            <i class="fas fa-bullhorn me-2"></i># Avisos Importantes
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action" data-canal="recursos">
+                            <i class="fas fa-book me-2"></i># Recursos de Estudio
+                        </a>
+                    </div>
+                    <div class="card-header fw-bold border-top">Facultades</div>
+                    <div class="list-group list-group-flush" id="canales-facultad"
+                        style="max-height: 400px; overflow-y: auto;">
+                        <a href="#" class="list-group-item list-group-item-action" data-canal="fime"># FIME</a>
+                        <a href="#" class="list-group-item list-group-item-action" data-canal="farq"># FARQ</a>
+                        <a href="#" class="list-group-item list-group-item-action" data-canal="facpya"># FACPYA</a>
+                        <a href="#" class="list-group-item list-group-item-action" data-canal="facdyc"># FACDYC</a>
+                        <a href="#" class="list-group-item list-group-item-action" data-canal="facdyc"># FOD</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-md-12">
+
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <form id="form-nueva-publicacion">
+                            <textarea class="form-control border-0" id="new-post-text" rows="3"
+                                placeholder="¿En qué estás pensando?"></textarea>
+                            <hr>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <select class="form-select form-select-sm" id="new-post-tag" required
+                                        style="width: auto; display: inline-block;">
+                                        <option value="" selected disabled>Etiqueta...</option>
+                                        <option value="Duda">[Duda]</option>
+                                        <option value="Recurso">[Recurso]</option>
+                                        <option value="Social">[Social]</option>
+                                        <option value="Aviso">[Aviso]</option>
+                                    </select>
+
+                                    <label for="new-post-file" class="btn btn-sm btn-outline-secondary ms-2"
+                                        title="Adjuntar archivo">
+                                        <i class="fas fa-paperclip"></i>
+                                    </label>
+                                    <input type="file" id="new-post-file" class="d-none">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Publicar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="foro-feed-container">
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-user-circle fa-2x me-2 text-muted"></i>
+                                <div>
+                                    <span class="fw-bold">@usuario_ejemplo</span>
+                                    <small class="text-muted d-block">hace 5 minutos en #FIME</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-primary mb-2">[Duda]</span>
+                            <p class="card-text">
+                                Saquen las guamas hdsptm
+                            </p>
+                            <hr>
+                            <div class="post-actions">
+                                <button class="btn btn-sm btn-outline-secondary me-2"><i class="far fa-thumbs-up"></i> 3
+                                    Likes</button>
+                                <button class="btn btn-sm btn-outline-secondary"><i class="far fa-comment"></i> 1
+                                    Comentario</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-user-circle fa-2x me-2 text-muted"></i>
+                                <div>
+                                    <span class="fw-bold">@usuario_ejemplo2</span>
+                                    <small class="text-muted d-block">hace 1 hora en #Recursos de Estudio</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-success mb-2">[Recurso]</span>
+                            <p class="card-text">
+                                Les dejo las respuestas del examen 
+                            </p>
+                            <div class="alert alert-secondary d-flex align-items-center">
+                                <i class="fas fa-file-pdf fa-lg me-2"></i>
+                                <a href="#" class="alert-link">Guia_Lab_Web_Final.pdf</a>
+                            </div>
+                            <hr>
+                            <div class="post-actions">
+                                <button class="btn btn-sm btn-outline-secondary me-2"><i class="far fa-thumbs-up"></i>
+                                    12 Likes</button>
+                                <button class="btn btn-sm btn-outline-secondary"><i class="far fa-comment"></i> 4
+                                    Comentarios</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-3 d-none d-lg-block">
+                <div class="card mb-3" style="position: sticky; top: 20px;">
+                    <div class="card-header fw-bold">Filtrar Canal Actual</div>
+                    <div class="list-group list-group-flush">
+                        <a href="#"
+                            class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                            data-filtro="todos">
+                            Todos <span class="badge bg-secondary rounded-pill">0</span>
+                        </a>
+                        <a href="#"
+                            class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                            data-filtro="duda">
+                            [Duda] <span class="badge bg-primary rounded-pill">0</span>
+                        </a>
+                        <a href="#"
+                            class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                            data-filtro="recurso">
+                            [Recurso] <span class="badge bg-success rounded-pill">0</span>
+                        </a>
+                        <a href="#"
+                            class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                            data-filtro="social">
+                            [Social] <span class="badge bg-info rounded-pill">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="modal fade" id="loginRegisterModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-title">Iniciar Sesión</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="login-view">
+                        <form id="login-form">
+                            <div class="mb-3"><label for="login-usuario" class="form-label">Nombre de
+                                    Usuario</label><input type="text" class="form-control" id="login-usuario" required>
+                            </div>
+                            <div class="mb-3"><label for="login-contraseña" class="form-label">Contraseña</label><input
+                                    type="password" class="form-control" id="login-contraseña" required></div>
+                            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                        </form>
+                        <div class="text-center mt-3"><a href="#" id="show-register-view">¿No tienes cuenta? Crea una
+                                aquí</a></div>
+                    </div>
+                    <div id="register-view" class="d-none">
+                        <form id="register-form">
+                            <div class="mb-3"><label for="register-usuario" class="form-label">Nombre de
+                                    Usuario</label><input type="text" class="form-control" id="register-usuario"
+                                    required>
+                                <div class="form-text">Puede contener letras, números y símbolos.</div>
+                            </div>
+                            <div class="mb-3"><label for="register-contraseña"
+                                    class="form-label">Contraseña</label><input type="password" class="form-control"
+                                    id="register-contraseña" required></div>
+                            <button type="submit" class="btn btn-primary w-100">Crear Cuenta</button>
+                        </form>
+                        <div class="text-center mt-3"><a href="#" id="show-login-view">¿Ya tienes cuenta? Inicia
+                                sesión</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer mt-auto py-3">
+        <div class="container text-center"><span>La Bóveda U &copy; 2025 - Proyecto de Lab. de Programación
+                Web</span></div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/scrips.js"></script>
+    <script src="../js/foro.js"></script>
+</body>
+
+</html>

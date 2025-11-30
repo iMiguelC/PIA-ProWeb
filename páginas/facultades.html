@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facultades - La Bóveda U</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg main-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <img src="../imágenes/LOGO.png" alt="Logo La Bóveda U" height="80">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="reseñas.html">Reseñas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="rankings.html">Rankings</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="facultades.html">Facultades</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="foro.html">Foro</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-2 navbar-controls">
+                    <form class="d-flex search-form" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Buscar..." aria-label="Search">
+                    </form>
+                    <button type="button" class="btn btn-primary btn-sm login-btn" data-bs-toggle="modal" data-bs-target="#loginRegisterModal">Login</button>
+                    <button id="theme-toggle" class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <h1 class="section-title">Explora por Facultad</h1>
+        
+        <p class="text-muted text-center">Haz clic en una facultad para ver la lista de profesores y sus reseñas.</p>
+
+        <div class="row mt-4">
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=AGRONOMIA" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Agronomía</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=ARQUITECTURA" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Arquitectura</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=ARTES_ESCENICAS" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Artes Escénicas</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=ARTES_VISUALES" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Artes Visuales</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=BIOLOGIA" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Ciencias Biológicas</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=COMUNICACION" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Ciencias de la Comunicación</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=CIENCIAS_TIERRA" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Ciencias de la Tierra</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=FMAT" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Ciencias Físico Matemáticas</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=FORESTALES" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Ciencias Forestales</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=POLITICAS" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Ciencias Políticas y Relaciones Internacionales</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=FCQ" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Ciencias Químicas</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=FACPYA" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Contaduría Pública y Administración</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=FACDYC" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Derecho y Criminología</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=ECONOMIA" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Economía</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=ENFERMERIA" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Enfermería</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=FILOSOFIA" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Filosofía y Letras</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=FIC" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Ingeniería Civil</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=FIME" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Ingeniería Mecánica y Eléctrica</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=MEDICINA" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Medicina</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=VETERINARIA" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Medicina Veterinaria y Zootecnia</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=MUSICA" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Música</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=ODONTOLOGIA" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Odontología</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=FOD" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Organización Deportiva</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=PSICOLOGIA" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Psicología</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=FASPYN" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Salud Pública y Nutrición</h5>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="profesores.html?facultad=TRABAJO_SOCIAL" class="card text-decoration-none faculty-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h5 class="card-title">Facultad de Trabajo Social y Desarrollo Humano</h5>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="modal fade" id="loginRegisterModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-title">Iniciar Sesión</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    
+                    <div id="login-view">
+                        <form id="login-form">
+                            <div class="mb-3">
+                                <label for="login-usuario" class="form-label">Nombre de Usuario</label>
+                                <input type="text" class="form-control" id="login-usuario" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="login-contraseña" class="form-label">Contraseña</label>
+                                <input type="password" class="form-control" id="login-contraseña" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                        </form>
+                        <div class="text-center mt-3">
+                            <a href="#" id="show-register-view">¿No tienes cuenta? Crea una aquí</a>
+                        </div>
+                    </div>
+
+                    <div id="register-view" class="d-none">
+                        <form id="register-form">
+                            <div class="mb-3">
+                                <label for="register-usuario" class="form-label">Nombre de Usuario</label>
+                                <input type="text" class="form-control" id="register-usuario" required>
+                                <div class="form-text">Puede contener letras, números y símbolos.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="register-contraseña" class="form-label">Contraseña</label>
+                                <input type="password" class="form-control" id="register-contraseña" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Crear Cuenta</button>
+                        </form>
+                        <div class="text-center mt-3">
+                            <a href="#" id="show-login-view">¿Ya tienes cuenta? Inicia sesión</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer mt-auto py-3">
+        <div class="container text-center">
+            <span>La Bóveda U &copy; 2025 - Proyecto de Lab. de Programación Web</span>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/scrips.js"></script>
+</body>
+
+</html>
